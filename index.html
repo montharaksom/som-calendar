@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ปฏิทินธันวาคม 2569 (DECEMBER 2026) — สีประจำวัน</title>
+
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt & Sarabun for clean Thai + English readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Prompt', 'sans-serif'],
+            display: ['Prompt', 'Sarabun', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base & screen styling */
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background-color: #faf8ff;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(244, 63, 94, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+      color: #1e293b;
+    }
+
+    /* Vibrant rainbow gradient accent strip along top of calendar sheet */
+    .rainbow-top-trim {
+      height: 10px;
+      background: linear-gradient(
+        90deg,
+        #f43f5e 0%,
+        #f97316 16.6%,
+        #eab308 33.3%,
+        #10b981 50%,
+        #06b6d4 66.6%,
+        #3b82f6 83.3%,
+        #8b5cf6 100%
+      );
+    }
+
+    /* Rainbow decorative photo frame on top-left */
+    .rainbow-photo-frame {
+      position: relative;
+      border-radius: 1.15rem;
+      padding: 5px;
+      background: linear-gradient(
+        135deg,
+        #f43f5e 0%,
+        #f97316 20%,
+        #eab308 40%,
+        #10b981 60%,
+        #06b6d4 80%,
+        #8b5cf6 100%
+      );
+      box-shadow: 0 12px 26px -8px rgba(99, 102, 241, 0.25);
+    }
+
+    .rainbow-photo-inner {
+      position: relative;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff5f7 0%, #fefce8 50%, #eff6ff 100%);
+      border: 2px solid #ffffff;
+    }
+
+    /* Drag-over state for photo dropzone */
+    .dropzone-active {
+      outline: 3px dashed #8b5cf6;
+      outline-offset: -6px;
+      background: #f3e8ff !important;
+    }
+
+    /* Editable note field styling */
+    .day-note {
+      min-height: 2.35rem;
+      outline: none;
+      border-radius: 0.4rem;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .day-note:hover {
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+
+    .day-note:focus {
+      background-color: #ffffff;
+      box-shadow: inset 0 0 0 1.5px #8b5cf6;
+    }
+
+    .day-note:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      font-size: 0.76rem;
+      pointer-events: none;
+    }
+
+    /* Monthly memo editable box */
+    .monthly-memo-box {
+      outline: none;
+      transition: box-shadow 0.15s ease, background-color 0.15s ease;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .monthly-memo-box:focus {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+    }
+
+    .monthly-memo-box:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Single-page print / Save as PDF rules */
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        font-size: 11px;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-shell {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .calendar-sheet {
+        box-shadow: none !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .rainbow-photo-frame {
+        box-shadow: none !important;
+        width: 185px !important;
+        max-width: 185px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .rainbow-photo-inner {
+        width: 175px !important;
+        height: 135px !important;
+        max-width: 175px !important;
+        max-height: 135px !important;
+      }
+
+      #uploadedPhotoPreview {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 175px !important;
+        max-height: 135px !important;
+      }
+
+      .print-header-grid {
+        display: grid !important;
+        grid-template-columns: 185px 1fr !important;
+        gap: 14px !important;
+        align-items: center !important;
+      }
+
+      .calendar-header-wrap {
+        padding: 10px 14px !important;
+      }
+
+      .calendar-body-wrap {
+        padding: 10px 14px 12px 14px !important;
+      }
+
+      .calendar-grid th {
+        padding: 5px 4px !important;
+        font-size: 11px !important;
+      }
+
+      .calendar-grid td {
+        height: 74px !important;
+        padding: 4px 5px !important;
+        vertical-align: top !important;
+      }
+
+      .day-note:empty::before,
+      .monthly-memo-box:empty::before {
+        content: '' !important;
+      }
+
+      .day-note {
+        min-height: 1.4rem !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-6 sm:px-6">
+  <!-- Top Interactive Control Bar (Hidden when printing) -->
+  <div class="no-print max-w-5xl mx-auto mb-4 bg-white/95 backdrop-blur border border-indigo-100 rounded-2xl p-3.5 sm:px-5 sm:py-3.5 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+      <!-- App Title & Subtitle -->
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm" style="background: linear-gradient(135deg, #ef4444, #eab308, #ec4899, #10b981, #f97316, #0ea5e9, #8b5cf6);" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" d="M3 17a9 9 0 0118 0"></path>
+            <path stroke-linecap="round" d="M6.5 17a5.5 5.5 0 0111 0"></path>
+            <path stroke-linecap="round" d="M10 17a2 2 0 014 0"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="font-display font-semibold text-slate-800 text-sm sm:text-base leading-tight">
+              ปฏิทินสีประจำวัน 1 เดือน 1 แผ่น — เปลี่ยนเดือนและปีได้
+            </p>
+            <!-- Real-time Auto-Save Status Badge -->
+            <span id="autoSaveBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 transition">
+              <span id="autoSaveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="autoSaveText">✓ บันทึกอัตโนมัติพร้อมใช้งาน</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            สีตามวันของไทย (แดง เหลือง ชมพู เขียว ส้ม ฟ้า ม่วง) พิมพ์ข้อความหรืออัปโหลดรูปแล้วระบบบันทึกให้อัตโนมัติทันทีค่ะ
+          </p>
+        </div>
+      </div>
+
+      <!-- Month / Year Dropdowns & Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Prev Month Button -->
+        <button type="button" id="prevMonthBtn" title="เดือนก่อนหน้า" aria-label="เดือนก่อนหน้า" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+
+        <!-- Month Selector -->
+        <div class="relative">
+          <label for="monthSelect" class="sr-only">เลือกเดือน</label>
+          <select id="monthSelect" class="font-display text-xs sm:text-sm font-medium rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-50 text-slate-800 px-3 py-2 pr-7 focus:outline-none focus:ring-2 focus:ring-violet-400 cursor-pointer"></select>
+        </div>
+
+        <!-- Year Selector (พ.ศ. / ค.ศ.) -->
+        <div class="relative">
+          <label for="yearSelect" class="sr-only">เลือกปี พ.ศ. / ค.ศ.</label>
+          <select id="yearSelect" class="font-display text-xs sm:text-sm font-medium rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-50 text-slate-800 px-3 py-2 pr-7 focus:outline-none focus:ring-2 focus:ring-violet-400 cursor-pointer"></select>
+        </div>
+
+        <!-- Next Month Button -->
+        <button type="button" id="nextMonthBtn" title="เดือนถัดไป" aria-label="เดือนถัดไป" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="hidden sm:block h-6 w-px bg-slate-200 mx-0.5" aria-hidden="true"></div>
+
+        <!-- Clear Current Month Notes Button -->
+        <button type="button" id="clearNotesBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 active:scale-[0.99] transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+          </svg>
+          <span>ล้างข้อความเดือนนี้</span>
+        </button>
+
+        <!-- Print / Save as PDF Button -->
+        <button type="button" id="printPdfBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition cursor-pointer" style="background: linear-gradient(135deg, #e11d48 0%, #8b5cf6 55%, #2563eb 100%);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <span>พิมพ์ / บันทึกเป็น PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status / Error Toast Banner (No alert() used) -->
+  <div id="statusBanner" role="status" aria-live="polite" class="no-print hidden max-w-5xl mx-auto mb-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border flex items-center justify-between gap-2 bg-indigo-50 border-indigo-200 text-indigo-900">
+    <span id="statusMessage"></span>
+    <button type="button" id="dismissBannerBtn" class="text-xs underline opacity-80 hover:opacity-100 cursor-pointer">
+      ปิด
+    </button>
+  </div>
+
+  <!-- Main Single-Page Calendar Container -->
+  <main class="print-shell max-w-5xl mx-auto">
+    <article class="calendar-sheet bg-white rounded-3xl overflow-hidden shadow-xl border border-indigo-100">
+      <!-- Vibrant Rainbow Top Bar -->
+      <div class="rainbow-top-trim" aria-hidden="true"></div>
+
+      <!-- Top Section: Left Photo Frame + Rainbow Month/Year Title & Memo Box -->
+      <header class="calendar-header-wrap p-4 sm:p-6 bg-gradient-to-r from-rose-50/70 via-amber-50/50 to-sky-50/70 border-b border-slate-200/80">
+        <div class="print-header-grid grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- 1. Top-Left Dedicated Photo Upload & Display Area -->
+          <div class="md:col-span-5 lg:col-span-4">
+            <div class="rainbow-photo-frame">
+              <!-- Decorative Rainbow Star Corner Badge -->
+              <svg class="w-7 h-7 absolute -top-2.5 -left-2.5 z-20 drop-shadow-sm pointer-events-none" viewBox="0 0 32 32" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rainbowStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f43f5e"></stop>
+                    <stop offset="50%" stop-color="#f59e0b"></stop>
+                    <stop offset="100%" stop-color="#8b5cf6"></stop>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#rainbowStarGrad)" stroke="#ffffff" stroke-width="1.5" d="M16 3l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 21.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2L16 3z"></path>
+              </svg>
+
+              <div id="photoDropzone" class="rainbow-photo-inner h-52 sm:h-56 flex flex-col items-center justify-center text-center transition cursor-pointer" title="คลิกหรือลากรูปภาพมาวางที่นี่">
+                <!-- Hidden File Input -->
+                <input type="file" id="photoInput" accept="image/*" class="sr-only" aria-label="อัปโหลดรูปภาพสำหรับปฏิทิน">
+
+                <!-- Default Rainbow Placeholder when no photo is uploaded -->
+                <div id="photoPlaceholder" class="px-4 py-3 flex flex-col items-center justify-center">
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white mb-2 shadow-sm" style="background: linear-gradient(135deg, #f43f5e, #f97316, #eab308, #10b981, #3b82f6, #8b5cf6);">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                      <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 20"></path>
+                    </svg>
+                  </div>
+                  <p class="font-display font-semibold text-slate-800 text-sm">
+                    ใส่รูปภาพของคุณมุมซ้ายบน
+                  </p>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    คลิกเลือกไฟล์ หรือลากรูปมาวางในกรอบนี้
+                  </p>
+                </div>
+
+                <!-- Uploaded Photo Preview -->
+                <img id="uploadedPhotoPreview" alt="รูปภาพที่อัปโหลดบนปฏิทินสีรุ้ง" class="w-full h-full object-cover hidden">
+              </div>
+            </div>
+
+            <!-- Upload, Fit-Toggle & Remove Controls under Photo Frame (Hidden on Print) -->
+            <div class="no-print mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
+              <button type="button" id="uploadPhotoBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                </svg>
+                <span id="uploadBtnLabel">อัปโหลดรูป / เปลี่ยนรูป</span>
+              </button>
+
+              <button type="button" id="toggleFitBtn" class="hidden inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 transition cursor-pointer" title="สลับการแสดงรูปเต็มกรอบ (Cover) หรือเห็นครบทั้งภาพ (Contain)">
+                <span id="toggleFitLabel">เต็มกรอบ</span>
+              </button>
+
+              <button type="button" id="resetPhotoBtn" class="hidden inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer" title="ลบรูปภาพที่อัปโหลด">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                <span>ลบรูป</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Dynamic Month / Year Header & Monthly Memo Box -->
+          <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-between gap-3">
+            <div class="text-center md:text-left">
+              <!-- Thai Day-Colors Pill Badge -->
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-indigo-100 shadow-sm text-xs font-semibold text-indigo-700 mb-2">
+                <span class="inline-flex gap-1" aria-hidden="true">
+                  <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                </span>
+                <span>ปฏิทินประจำเดือน • 1 เดือน 1 แผ่น (สีประจำวันของไทย)</span>
+              </div>
+
+              <!-- Dynamic Thai Month & Buddhist Era Year -->
+              <h1 id="headerThaiTitle" class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-slate-800 leading-tight">ธันวาคม <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #e11d48, #f59e0b, #10b981, #2563eb, #7c3aed);">2569</span></h1>
+
+              <!-- Dynamic English Month & Gregorian Year -->
+              <p id="headerEnglishSubtitle" class="font-display text-sm sm:text-base font-semibold tracking-widest uppercase text-indigo-600 mt-0.5">DECEMBER 2026</p>
+            </div>
+
+            <!-- Customizable Monthly Memo / Highlight Box -->
+            <div class="p-3 rounded-2xl bg-white/90 border border-indigo-100 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-display text-xs font-semibold text-violet-700 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.4 5.5 6 .6-4.5 4 1.3 5.9L12 15l-5.2 3 1.3-5.9-4.5-4 6-.6L12 2z"></path>
+                  </svg>
+                  บันทึกสำคัญประจำเดือน (Monthly Memo)
+                </span>
+                <span class="no-print text-[11px] text-slate-400">คลิกพิมพ์ข้อความได้ (บันทึกอัตโนมัติ)</span>
+              </div>
+              <div id="monthlyMemoInput" contenteditable="true" data-placeholder="พิมพ์เป้าหมาย นัดหมายสำคัญ หรือโน้ตประจำเดือนนี้..." aria-label="บันทึกสำคัญประจำเดือน" class="monthly-memo-box text-xs sm:text-sm text-slate-700 min-h-[2.1rem] px-2 py-1 rounded-lg bg-slate-50/70"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. 7-Column Thai Traditional Day-Colors Monthly Calendar Grid (Sun–Sat / อาทิตย์–เสาร์) -->
+      <section aria-label="ตารางปฏิทินรายเดือนสีประจำวัน" class="calendar-body-wrap p-3 sm:p-6">
+        <div class="overflow-x-auto">
+          <table class="calendar-grid w-full border-collapse table-fixed bg-white rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="font-display text-xs sm:text-sm font-semibold text-white">
+                <!-- Sunday: Red (วันอาทิตย์ สีแดง) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-red-600 border-r border-red-400/50 w-[14.28%]">
+                  <div>อาทิตย์</div>
+                  <div class="text-[10px] font-normal text-red-100 tracking-wider">SUN • สีแดง</div>
+                </th>
+                <!-- Monday: Yellow (วันจันทร์ สีเหลือง) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-yellow-400 text-yellow-950 border-r border-yellow-300/60 w-[14.28%]">
+                  <div>จันทร์</div>
+                  <div class="text-[10px] font-medium text-yellow-900 tracking-wider">MON • สีเหลือง</div>
+                </th>
+                <!-- Tuesday: Pink (วันอังคาร สีชมพู) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-pink-500 border-r border-pink-400/50 w-[14.28%]">
+                  <div>อังคาร</div>
+                  <div class="text-[10px] font-normal text-pink-100 tracking-wider">TUE • สีชมพู</div>
+                </th>
+                <!-- Wednesday: Green (วันพุธ สีเขียว) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-emerald-600 border-r border-emerald-400/50 w-[14.28%]">
+                  <div>พุธ</div>
+                  <div class="text-[10px] font-normal text-emerald-100 tracking-wider">WED • สีเขียว</div>
+                </th>
+                <!-- Thursday: Orange (วันพฤหัสบดี สีส้ม) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-orange-500 border-r border-orange-400/50 w-[14.28%]">
+                  <div>พฤหัสบดี</div>
+                  <div class="text-[10px] font-normal text-orange-100 tracking-wider">THU • สีส้ม</div>
+                </th>
+                <!-- Friday: Sky Blue (วันศุกร์ สีฟ้า) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-sky-500 border-r border-sky-400/50 w-[14.28%]">
+                  <div>ศุกร์</div>
+                  <div class="text-[10px] font-normal text-sky-100 tracking-wider">FRI • สีฟ้า</div>
+                </th>
+                <!-- Saturday: Purple (วันเสาร์ สีม่วง) -->
+                <th scope="col" class="py-2.5 px-1.5 bg-purple-600 w-[14.28%]">
+                  <div>เสาร์</div>
+                  <div class="text-[10px] font-normal text-purple-100 tracking-wider">SAT • สีม่วง</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="calendarBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex gap-1" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+              <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            </span>
+            <span id="footerPeriodText">ปฏิทินธันวาคม พ.ศ. 2569 (ค.ศ. 2026) • 1 เดือน 1 แผ่น</span>
+          </div>
+          <div class="text-indigo-600 font-medium">
+            คลิกในช่องวันที่เพื่อจดบันทึก • ระบบบันทึกอัตโนมัติในเครื่องนี้
+          </div>
+        </footer>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    /**
+     * Thai Traditional Day-Colors Monthly Calendar & Persistent Photo/Notes Controller
+     * - Automatically saves notes, monthly memos, and compressed header photo to localStorage.
+     * - Preserves line breaks in day notes and monthly memo accurately.
+     */
+    (function () {
+      const THAI_MONTHS = [
+        'มกราคม',
+        'กุมภาพันธ์',
+        'มีนาคม',
+        'เมษายน',
+        'พฤษภาคม',
+        'มิถุนายน',
+        'กรกฎาคม',
+        'สิงหาคม',
+        'กันยายน',
+        'ตุลาคม',
+        'พฤศจิกายน',
+        'ธันวาคม',
+      ];
+
+      const ENGLISH_MONTHS = [
+        'JANUARY',
+        'FEBRUARY',
+        'MARCH',
+        'APRIL',
+        'MAY',
+        'JUNE',
+        'JULY',
+        'AUGUST',
+        'SEPTEMBER',
+        'OCTOBER',
+        'NOVEMBER',
+        'DECEMBER',
+      ];
+
+      // 7-day Thai traditional column styles (Sun=0 .. Sat=6)
+      const RAINBOW_COLUMNS = [
+        { cellBg: 'bg-red-50/80', numColor: 'text-red-600', borderAccent: 'border-t-2 border-t-red-400' },
+        { cellBg: 'bg-yellow-50/85', numColor: 'text-yellow-700', borderAccent: 'border-t-2 border-t-yellow-400' },
+        { cellBg: 'bg-pink-50/80', numColor: 'text-pink-600', borderAccent: 'border-t-2 border-t-pink-400' },
+        { cellBg: 'bg-emerald-50/80', numColor: 'text-emerald-700', borderAccent: 'border-t-2 border-t-emerald-400' },
+        { cellBg: 'bg-orange-50/80', numColor: 'text-orange-600', borderAccent: 'border-t-2 border-t-orange-400' },
+        { cellBg: 'bg-sky-50/80', numColor: 'text-sky-600', borderAccent: 'border-t-2 border-t-sky-400' },
+        { cellBg: 'bg-purple-50/80', numColor: 'text-purple-600', borderAccent: 'border-t-2 border-t-purple-400' },
+      ];
+
+      // Notable recurring Thai/International fixed-date holidays (monthIndex 0-based)
+      const FIXED_HOLIDAYS = {
+        '0-1': { label: 'วันขึ้นปีใหม่', badgeClass: 'bg-rose-500 text-white' },
+        '3-13': { label: 'วันสงกรานต์', badgeClass: 'bg-cyan-600 text-white' },
+        '3-14': { label: 'วันสงกรานต์', badgeClass: 'bg-cyan-600 text-white' },
+        '3-15': { label: 'วันสงกรานต์', badgeClass: 'bg-cyan-600 text-white' },
+        '4-1': { label: 'วันแรงงาน', badgeClass: 'bg-amber-500 text-white' },
+        '4-4': { label: 'วันฉัตรมงคล', badgeClass: 'bg-amber-600 text-white' },
+        '5-3': { label: 'วันเฉลิมฯ พระราชินี', badgeClass: 'bg-violet-600 text-white' },
+        '6-28': { label: 'วันเฉลิมฯ ร.10', badgeClass: 'bg-amber-500 text-white' },
+        '7-12': { label: 'วันแม่แห่งชาติ', badgeClass: 'bg-sky-600 text-white' },
+        '9-13': { label: 'วันนวมินทรมหาราช', badgeClass: 'bg-amber-600 text-white' },
+        '9-23': { label: 'วันปิยมหาราช', badgeClass: 'bg-rose-500 text-white' },
+        '11-5': { label: 'วันพ่อแห่งชาติ', badgeClass: 'bg-amber-500 text-white' },
+        '11-10': { label: 'วันรัฐธรรมนูญ', badgeClass: 'bg-indigo-600 text-white' },
+        '11-25': { label: 'Christmas Day', badgeClass: 'bg-emerald-600 text-white' },
+        '11-31': { label: 'วันสิ้นปี', badgeClass: 'bg-violet-600 text-white' },
+      };
+
+      const MIN_YEAR = 2025; // พ.ศ. 2568
+      const MAX_YEAR = 2032; // พ.ศ. 2575
+      const STORAGE_PREFIX = 'rainbow_calendar_v1_';
+      const PHOTO_STORAGE_KEY = `${STORAGE_PREFIX}header_photo_v1`;
+      const PHOTO_FIT_STORAGE_KEY = `${STORAGE_PREFIX}header_photo_fit_v1`;
+
+      // Default to December 2026 (ธันวาคม 2569)
+      let selectedYear = 2026;
+      let selectedMonth = 11;
+      let isContainMode = false;
+      let storageWarningShown = false;
+      let autoSaveTimer = null;
+      const memoryFallbackStore = {};
+
+      // DOM References
+      const monthSelect = document.getElementById('monthSelect');
+      const yearSelect = document.getElementById('yearSelect');
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      const headerThaiTitle = document.getElementById('headerThaiTitle');
+      const headerEnglishSubtitle = document.getElementById('headerEnglishSubtitle');
+      const footerPeriodText = document.getElementById('footerPeriodText');
+      const monthlyMemoInput = document.getElementById('monthlyMemoInput');
+      const calendarBody = document.getElementById('calendarBody');
+
+      const autoSaveBadge = document.getElementById('autoSaveBadge');
+      const autoSaveDot = document.getElementById('autoSaveDot');
+      const autoSaveText = document.getElementById('autoSaveText');
+
+      const photoInput = document.getElementById('photoInput');
+      const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+      const uploadBtnLabel = document.getElementById('uploadBtnLabel');
+      const toggleFitBtn = document.getElementById('toggleFitBtn');
+      const toggleFitLabel = document.getElementById('toggleFitLabel');
+      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+      const photoDropzone = document.getElementById('photoDropzone');
+      const photoPlaceholder = document.getElementById('photoPlaceholder');
+      const uploadedPhotoPreview = document.getElementById('uploadedPhotoPreview');
+
+      const printPdfBtn = document.getElementById('printPdfBtn');
+      const clearNotesBtn = document.getElementById('clearNotesBtn');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusMessage = document.getElementById('statusMessage');
+      const dismissBannerBtn = document.getElementById('dismissBannerBtn');
+
+      /**
+       * Show a non-blocking status or error banner
+       */
+      function showBanner(msg, isError = false) {
+        statusMessage.textContent = msg;
+        statusBanner.classList.remove(
+          'hidden',
+          'bg-indigo-50',
+          'border-indigo-200',
+          'text-indigo-900',
+          'bg-rose-50',
+          'border-rose-200',
+          'text-rose-800'
+        );
+        if (isError) {
+          statusBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        } else {
+          statusBanner.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-900');
+        }
+      }
+
+      function hideBanner() {
+        statusBanner.classList.add('hidden');
+      }
+
+      /**
+       * Format current time as HH:MM:SS for Auto-Save indicator
+       */
+      function getCurrentTimeLabel() {
+        const now = new Date();
+        return now.toLocaleTimeString('th-TH', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+      }
+
+      /**
+       * Update Auto-Save status badge cleanly without needing any save button
+       */
+      function setAutoSaveStatus(state, customLabel) {
+        if (!autoSaveBadge || !autoSaveDot || !autoSaveText) return;
+        clearTimeout(autoSaveTimer);
+
+        autoSaveBadge.classList.remove(
+          'bg-emerald-50',
+          'text-emerald-700',
+          'border-emerald-200',
+          'bg-amber-50',
+          'text-amber-700',
+          'border-amber-200',
+          'bg-rose-50',
+          'text-rose-700',
+          'border-rose-200'
+        );
+        autoSaveDot.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'animate-pulse');
+
+        if (state === 'saving') {
+          autoSaveBadge.classList.add('bg-amber-50', 'text-amber-700', 'border-amber-200');
+          autoSaveDot.classList.add('bg-amber-500', 'animate-pulse');
+          autoSaveText.textContent = customLabel || 'กำลังบันทึกอัตโนมัติ...';
+        } else if (state === 'warning') {
+          autoSaveBadge.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+          autoSaveDot.classList.add('bg-rose-500');
+          autoSaveText.textContent = customLabel || 'บันทึกชั่วคราวในหน้านี้';
+        } else {
+          autoSaveBadge.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+          autoSaveDot.classList.add('bg-emerald-500');
+          autoSaveText.textContent = customLabel || `✓ บันทึกอัตโนมัติแล้ว (${getCurrentTimeLabel()})`;
+        }
+      }
+
+      /**
+       * Check if localStorage is accessible in the current browser context
+       */
+      function isStorageAvailable() {
+        try {
+          const testKey = '__calendar_storage_test__';
+          localStorage.setItem(testKey, '1');
+          localStorage.removeItem(testKey);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /**
+       * Storage key scoped to specific Year & Month
+       */
+      function getMonthStorageKey(year, monthIndex) {
+        return `${STORAGE_PREFIX}${year}_${String(monthIndex + 1).padStart(2, '0')}`;
+      }
+
+      function loadMonthData(year, monthIndex) {
+        const key = getMonthStorageKey(year, monthIndex);
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            memoryFallbackStore[key] = parsed;
+            return parsed;
+          }
+        } catch (err) {
+          // Fallback to memory store if localStorage is restricted
+        }
+        return memoryFallbackStore[key] ? JSON.parse(JSON.stringify(memoryFallbackStore[key])) : { memo: '', days: {} };
+      }
+
+      function saveMonthData(year, monthIndex, data) {
+        const key = getMonthStorageKey(year, monthIndex);
+        memoryFallbackStore[key] = JSON.parse(JSON.stringify(data));
+        setAutoSaveStatus('saving');
+
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+          autoSaveTimer = setTimeout(function () {
+            setAutoSaveStatus('saved');
+          }, 180);
+          return true;
+        } catch (err) {
+          setAutoSaveStatus('warning', 'บันทึกชั่วคราว (เบราว์เซอร์จำกัดสิทธิ์)');
+          if (!storageWarningShown) {
+            storageWarningShown = true;
+            showBanner(
+              'เบราว์เซอร์หรือโหมดที่เปิดอยู่จำกัดสิทธิ์พื้นที่จัดเก็บข้อมูล ข้อมูลจะบันทึกชั่วคราวในรอบนี้ แนะนำให้กด "พิมพ์ / บันทึกเป็น PDF" เก็บไว้ค่ะ',
+              true
+            );
+          }
+          return false;
+        }
+      }
+
+      /**
+       * Flush all visible notes & monthly memo immediately to storage
+       */
+      function flushCurrentMonthToStorage() {
+        const latest = loadMonthData(selectedYear, selectedMonth);
+        const memoVal = monthlyMemoInput.innerText;
+        latest.memo = memoVal.trim() ? memoVal : '';
+
+        const updatedDays = {};
+        const noteElements = calendarBody.querySelectorAll('.day-note');
+        noteElements.forEach(function (el) {
+          const dayNum = el.dataset.day;
+          const val = el.innerText;
+          if (dayNum && val.trim()) {
+            updatedDays[dayNum] = val;
+          }
+        });
+        latest.days = updatedDays;
+        saveMonthData(selectedYear, selectedMonth, latest);
+      }
+
+      /**
+       * Apply fit mode (Cover vs Contain) to preview image
+       */
+      function applyPhotoFitMode(containMode) {
+        isContainMode = Boolean(containMode);
+        if (isContainMode) {
+          uploadedPhotoPreview.classList.remove('object-cover');
+          uploadedPhotoPreview.classList.add('object-contain', 'p-1');
+          toggleFitLabel.textContent = 'เต็มภาพ';
+        } else {
+          uploadedPhotoPreview.classList.remove('object-contain', 'p-1');
+          uploadedPhotoPreview.classList.add('object-cover');
+          toggleFitLabel.textContent = 'เต็มกรอบ';
+        }
+      }
+
+      /**
+       * Display a Data URL image in the top-left photo frame
+       */
+      function applyPhotoToView(dataUrl, statusText = '') {
+        uploadedPhotoPreview.src = dataUrl;
+        uploadedPhotoPreview.classList.remove('hidden');
+        photoPlaceholder.classList.add('hidden');
+        resetPhotoBtn.classList.remove('hidden');
+        toggleFitBtn.classList.remove('hidden');
+        uploadBtnLabel.textContent = 'เปลี่ยนรูปภาพ';
+        if (statusText) {
+          showBanner(statusText);
+        }
+      }
+
+      /**
+       * Restore saved photo and fit mode from localStorage on page load
+       */
+      function restoreSavedPhoto() {
+        try {
+          const savedFit = localStorage.getItem(PHOTO_FIT_STORAGE_KEY);
+          if (savedFit === 'contain') {
+            applyPhotoFitMode(true);
+          }
+          const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY) || memoryFallbackStore[PHOTO_STORAGE_KEY];
+          if (savedPhoto) {
+            applyPhotoToView(savedPhoto);
+          }
+        } catch (err) {
+          if (memoryFallbackStore[PHOTO_STORAGE_KEY]) {
+            applyPhotoToView(memoryFallbackStore[PHOTO_STORAGE_KEY]);
+          }
+        }
+      }
+
+      /**
+       * Compress and resize image to JPEG Data URL so it fits reliably inside localStorage
+       */
+      function compressImageToDataUrl(file, maxWidth = 800, quality = 0.82) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            const img = new Image();
+            img.onload = function () {
+              const scale = Math.min(1, maxWidth / img.width);
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /**
+       * Populate Month and Year dropdown options
+       */
+      function initSelectors() {
+        THAI_MONTHS.forEach(function (thaiName, idx) {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `${thaiName} (${ENGLISH_MONTHS[idx].slice(0, 3)})`;
+          if (idx === selectedMonth) opt.selected = true;
+          monthSelect.appendChild(opt);
+        });
+
+        for (let y = MIN_YEAR; y <= MAX_YEAR; y++) {
+          const beYear = y + 543;
+          const opt = document.createElement('option');
+          opt.value = String(y);
+          opt.textContent = `พ.ศ. ${beYear} (${y})`;
+          if (y === selectedYear) opt.selected = true;
+          yearSelect.appendChild(opt);
+        }
+      }
+
+      /**
+       * Render the calendar grid and headers for the selected Year & Month
+       */
+      function renderCalendar() {
+        try {
+          const beYear = selectedYear + 543;
+          const thaiMonthName = THAI_MONTHS[selectedMonth];
+          const engMonthName = ENGLISH_MONTHS[selectedMonth];
+
+          // Update titles & footer
+          headerThaiTitle.innerHTML = `${thaiMonthName} <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #e11d48, #f59e0b, #10b981, #2563eb, #7c3aed);">${beYear}</span>`;
+          headerEnglishSubtitle.textContent = `${engMonthName} ${selectedYear}`;
+          footerPeriodText.textContent = `ปฏิทิน${thaiMonthName} พ.ศ. ${beYear} (ค.ศ. ${selectedYear}) • 1 เดือน 1 แผ่น`;
+          document.title = `ปฏิทิน${thaiMonthName} ${beYear} (${engMonthName} ${selectedYear}) — สีประจำวัน`;
+
+          // Sync dropdown values
+          monthSelect.value = String(selectedMonth);
+          yearSelect.value = String(selectedYear);
+
+          // Load saved notes & monthly memo (using innerText to preserve multi-line formatting)
+          const monthData = loadMonthData(selectedYear, selectedMonth);
+          monthlyMemoInput.innerText = monthData.memo || '';
+
+          // Calculate exact start day of week (0=Sun..6=Sat) and total days
+          const firstDayOfWeek = new Date(selectedYear, selectedMonth, 1).getDay();
+          const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+          const totalCells = Math.ceil((firstDayOfWeek + daysInMonth) / 7) * 7;
+
+          const fragment = document.createDocumentFragment();
+          let currentRow = null;
+
+          for (let i = 0; i < totalCells; i++) {
+            const colIndex = i % 7;
+            if (colIndex === 0) {
+              currentRow = document.createElement('tr');
+              fragment.appendChild(currentRow);
+            }
+
+            const dayNumber = i - firstDayOfWeek + 1;
+            const isValidDay = dayNumber >= 1 && dayNumber <= daysInMonth;
+            const colTheme = RAINBOW_COLUMNS[colIndex];
+            const holidayKey = `${selectedMonth}-${dayNumber}`;
+            const holidayInfo = isValidDay ? FIXED_HOLIDAYS[holidayKey] : null;
+
+            const td = document.createElement('td');
+            td.className = [
+              'align-top p-1.5 sm:p-2 h-24 sm:h-28 border-r border-slate-200/80 last:border-r-0 transition',
+              isValidDay ? `${colTheme.cellBg} ${colTheme.borderAccent}` : 'bg-slate-50/70 text-slate-300',
+            ].join(' ');
+
+            if (isValidDay) {
+              const topRow = document.createElement('div');
+              topRow.className = 'flex items-center justify-between gap-1 mb-1';
+
+              const numSpan = document.createElement('span');
+              numSpan.textContent = String(dayNumber);
+              numSpan.className = `font-display font-bold text-sm sm:text-base leading-none ${colTheme.numColor}`;
+              topRow.appendChild(numSpan);
+
+              if (holidayInfo) {
+                const badge = document.createElement('span');
+                badge.textContent = holidayInfo.label;
+                badge.className = `inline-flex items-center px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold leading-none truncate max-w-[78%] ${holidayInfo.badgeClass}`;
+                topRow.appendChild(badge);
+              }
+
+              const noteDiv = document.createElement('div');
+              noteDiv.className = 'day-note text-[11px] sm:text-xs text-slate-700 leading-snug px-1 py-0.5';
+              noteDiv.contentEditable = 'true';
+              noteDiv.dataset.day = String(dayNumber);
+              noteDiv.dataset.placeholder = 'พิมพ์บันทึก...';
+              noteDiv.setAttribute('aria-label', `บันทึกวันที่ ${dayNumber} ${thaiMonthName} ${beYear}`);
+
+              if (monthData.days && monthData.days[dayNumber]) {
+                noteDiv.innerText = monthData.days[dayNumber];
+              }
+
+              noteDiv.addEventListener('input', function () {
+                const latest = loadMonthData(selectedYear, selectedMonth);
+                if (!latest.days) latest.days = {};
+                const value = noteDiv.innerText;
+                if (value.trim()) {
+                  latest.days[dayNumber] = value;
+                } else {
+                  delete latest.days[dayNumber];
+                  if (noteDiv.innerHTML === '<br>') {
+                    noteDiv.innerHTML = '';
+                  }
+                }
+                saveMonthData(selectedYear, selectedMonth, latest);
+              });
+
+              noteDiv.addEventListener('blur', function () {
+                flushCurrentMonthToStorage();
+              });
+
+              td.appendChild(topRow);
+              td.appendChild(noteDiv);
+            }
+
+            currentRow.appendChild(td);
+          }
+
+          calendarBody.innerHTML = '';
+          calendarBody.appendChild(fragment);
+        } catch (err) {
+          showBanner('เกิดข้อผิดพลาดในการแสดงตารางปฏิทิน กรุณารีเฟรชหน้าใหม่อีกครั้ง', true);
+        }
+      }
+
+      /**
+       * Handle photo file selection (via click, button, or drag-and-drop) and persist to localStorage
+       */
+      async function handlePhotoFile(file) {
+        if (!file) return;
+
+        if (!file.type || !file.type.startsWith('image/')) {
+          showBanner('กรุณาเลือกไฟล์รูปภาพ เช่น JPG, PNG หรือ WEBP ค่ะ', true);
+          return;
+        }
+
+        const maxBytes = 15 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showBanner('ไฟล์รูปภาพมีขนาดใหญ่เกิน 15 MB กรุณาเลือกรูปที่ขนาดเล็กลงเล็กน้อยค่ะ', true);
+          return;
+        }
+
+        try {
+          setAutoSaveStatus('saving', 'กำลังบันทึกรูปภาพ...');
+          const compressedDataUrl = await compressImageToDataUrl(file);
+          memoryFallbackStore[PHOTO_STORAGE_KEY] = compressedDataUrl;
+          applyPhotoToView(compressedDataUrl);
+          try {
+            localStorage.setItem(PHOTO_STORAGE_KEY, compressedDataUrl);
+            setAutoSaveStatus('saved');
+            showBanner(`อัปโหลดและบันทึกรูป "${file.name}" ลงมุมซ้ายบนอัตโนมัติเรียบร้อยแล้วค่ะ`);
+          } catch (storageErr) {
+            setAutoSaveStatus('warning', 'แสดงรูปแล้ว (จำกัดสิทธิ์จัดเก็บ)');
+            showBanner(
+              `แสดงรูป "${file.name}" แล้ว แต่เบราว์เซอร์จำกัดพื้นที่จัดเก็บ จึงบันทึกรูปค้างไว้ข้ามรอบไม่ได้ค่ะ`,
+              true
+            );
+          }
+        } catch (err) {
+          showBanner('ไม่สามารถแสดงรูปภาพนี้ได้ กรุณาลองใหม่อีกครั้งค่ะ', true);
+        }
+      }
+
+      /**
+       * Clear uploaded photo from view and localStorage
+       */
+      function resetPhoto() {
+        try {
+          delete memoryFallbackStore[PHOTO_STORAGE_KEY];
+          localStorage.removeItem(PHOTO_STORAGE_KEY);
+          localStorage.removeItem(PHOTO_FIT_STORAGE_KEY);
+          photoInput.value = '';
+          uploadedPhotoPreview.removeAttribute('src');
+          uploadedPhotoPreview.classList.add('hidden');
+          photoPlaceholder.classList.remove('hidden');
+          resetPhotoBtn.classList.add('hidden');
+          toggleFitBtn.classList.add('hidden');
+          applyPhotoFitMode(false);
+          uploadBtnLabel.textContent = 'อัปโหลดรูป / เปลี่ยนรูป';
+          setAutoSaveStatus('saved');
+          showBanner('ลบรูปภาพออกจากกรอบมุมซ้ายบนเรียบร้อยแล้วค่ะ');
+        } catch (err) {
+          showBanner('ไม่สามารถลบรูปภาพได้ในขณะนี้', true);
+        }
+      }
+
+      // Month & Year Navigation Handlers
+      monthSelect.addEventListener('change', function () {
+        flushCurrentMonthToStorage();
+        selectedMonth = parseInt(monthSelect.value, 10);
+        renderCalendar();
+      });
+
+      yearSelect.addEventListener('change', function () {
+        flushCurrentMonthToStorage();
+        selectedYear = parseInt(yearSelect.value, 10);
+        renderCalendar();
+      });
+
+      prevMonthBtn.addEventListener('click', function () {
+        flushCurrentMonthToStorage();
+        if (selectedMonth === 0) {
+          if (selectedYear > MIN_YEAR) {
+            selectedYear -= 1;
+            selectedMonth = 11;
+          }
+        } else {
+          selectedMonth -= 1;
+        }
+        renderCalendar();
+      });
+
+      nextMonthBtn.addEventListener('click', function () {
+        flushCurrentMonthToStorage();
+        if (selectedMonth === 11) {
+          if (selectedYear < MAX_YEAR) {
+            selectedYear += 1;
+            selectedMonth = 0;
+          }
+        } else {
+          selectedMonth += 1;
+        }
+        renderCalendar();
+      });
+
+      // Save Monthly Memo on input and blur
+      monthlyMemoInput.addEventListener('input', function () {
+        const latest = loadMonthData(selectedYear, selectedMonth);
+        const value = monthlyMemoInput.innerText;
+        latest.memo = value.trim() ? value : '';
+        if (!value.trim() && monthlyMemoInput.innerHTML === '<br>') {
+          monthlyMemoInput.innerHTML = '';
+        }
+        saveMonthData(selectedYear, selectedMonth, latest);
+      });
+
+      monthlyMemoInput.addEventListener('blur', function () {
+        flushCurrentMonthToStorage();
+      });
+
+      // Photo Upload, Click-to-Select, Fit Toggle & Drag-and-Drop
+      uploadPhotoBtn.addEventListener('click', function () {
+        photoInput.click();
+      });
+
+      photoDropzone.addEventListener('click', function () {
+        photoInput.click();
+      });
+
+      photoInput.addEventListener('change', function (e) {
+        const selectedFile = e.target.files && e.target.files[0];
+        handlePhotoFile(selectedFile);
+      });
+
+      toggleFitBtn.addEventListener('click', function () {
+        applyPhotoFitMode(!isContainMode);
+        try {
+          localStorage.setItem(PHOTO_FIT_STORAGE_KEY, isContainMode ? 'contain' : 'cover');
+          setAutoSaveStatus('saved');
+        } catch (err) {
+          // Ignore storage error
+        }
+      });
+
+      resetPhotoBtn.addEventListener('click', resetPhoto);
+
+      ['dragenter', 'dragover'].forEach(function (eventName) {
+        photoDropzone.addEventListener(eventName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          photoDropzone.classList.add('dropzone-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(function (eventName) {
+        photoDropzone.addEventListener(eventName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          photoDropzone.classList.remove('dropzone-active');
+        });
+      });
+
+      photoDropzone.addEventListener('drop', function (e) {
+        const droppedFiles = e.dataTransfer && e.dataTransfer.files;
+        if (droppedFiles && droppedFiles.length > 0) {
+          handlePhotoFile(droppedFiles[0]);
+        }
+      });
+
+      // Clear notes & memo for the currently selected month
+      clearNotesBtn.addEventListener('click', function () {
+        try {
+          const key = getMonthStorageKey(selectedYear, selectedMonth);
+          delete memoryFallbackStore[key];
+          localStorage.removeItem(key);
+          monthlyMemoInput.innerText = '';
+          const noteElements = calendarBody.querySelectorAll('.day-note');
+          noteElements.forEach(function (el) {
+            el.innerText = '';
+          });
+          setAutoSaveStatus('saved');
+          showBanner(`ล้างข้อความบันทึกของเดือน${THAI_MONTHS[selectedMonth]} ${selectedYear + 543} เรียบร้อยแล้วค่ะ`);
+        } catch (err) {
+          showBanner('ไม่สามารถล้างบันทึกได้ในขณะนี้', true);
+        }
+      });
+
+      // Print / Save as PDF
+      printPdfBtn.addEventListener('click', function () {
+        flushCurrentMonthToStorage();
+        window.print();
+      });
+
+      dismissBannerBtn.addEventListener('click', hideBanner);
+
+      // Ensure pending edits are saved automatically when switching tabs or closing page
+      window.addEventListener('beforeunload', flushCurrentMonthToStorage);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          flushCurrentMonthToStorage();
+        }
+      });
+
+      // Warn immediately if browser blocks localStorage
+      if (!isStorageAvailable()) {
+        setAutoSaveStatus('warning', 'บันทึกชั่วคราวในหน้านี้');
+        showBanner(
+          'เบราว์เซอร์หรือโหมดที่เปิดอยู่ปิดกั้นการบันทึกข้อมูลข้ามรอบ แนะนำให้เปิดในเบราว์เซอร์ปกติหรือกด "พิมพ์ / บันทึกเป็น PDF" ก่อนปิดหน้าค่ะ',
+          true
+        );
+      }
+
+      // Initialize selectors, render calendar, and restore saved header photo
+      initSelectors();
+      renderCalendar();
+      restoreSavedPhoto();
+    })();
+  </script>
+</body>
+</html>
